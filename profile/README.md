@@ -11,10 +11,10 @@ an external linker.
 
 ## What is here
 
-- [**pmd**](https://github.com/PMD-Lang/pmd) — the language, **Pmd 1.0.5**:
-  single-pass verifier, native AOT compiler with full 112/112 opcode
+- [**pmd**](https://github.com/PMD-Lang/pmd) — the language, **Pmd 1.0.7**:
+  single-pass verifier, native AOT compiler with full 116/116 opcode
   coverage on Linux x86_64 and AArch64, SIMD code generation, Pmd Web
-  framework, AWS Lambda runtime, package registry, MCP/LSP servers, and
+  framework (TLS via system OpenSSL, WebSocket echo at `/ws`), SQLite stdlib (`cap db`), Windows PE / macOS Mach-O core-subset backends (59 opcodes), AWS Lambda runtime, package registry, MCP/LSP servers, and
   a frame debugger. Downloads: .deb and Linux tarballs on
   [GitHub Releases](https://github.com/PMD-Lang/pmd/releases).
 - [**pmd-website**](https://github.com/PMD-Lang/pmd-website) — the official
@@ -22,9 +22,9 @@ an external linker.
 
 ## Highlights
 
-- **112 opcodes**, fixed 16-byte instructions, single-pass static verifier
+- **116 opcodes**, fixed 16-byte instructions, single-pass static verifier
   for SSA order, bounds, type lanes, signatures, recursion limits, and
-  capability grants. The native compiler covers all 112 opcodes on both
+  capability grants. The native compiler covers all 116 opcodes on both
   x86_64 (SSE2) and AArch64 (NEON).
 - **Pmd Web** — `pmd new --web` scaffolds a web project; `pmd serve` runs
   it with routing, static files, JSON API, `/health`, Prometheus
