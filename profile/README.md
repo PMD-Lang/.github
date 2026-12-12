@@ -11,11 +11,15 @@ an external linker.
 
 ## What is here
 
-- [**pmd**](https://github.com/PMD-Lang/pmd) — the language, **Pmd 1.0.10**:
+- [**pmd**](https://github.com/PMD-Lang/pmd) — the language, **Pmd 1.0.12**:
   single-pass verifier, native AOT compiler with full 116/116 opcode
   coverage on Linux x86_64 and AArch64, SIMD code generation, Pmd Web
   framework (TLS via system OpenSSL, WebSocket echo at `/ws`), SQLite stdlib (`cap db`), Windows PE / macOS Mach-O core-subset backends (59 opcodes), AWS Lambda runtime, package registry, MCP/LSP servers, and
-  a frame debugger. Downloads: .deb and Linux tarballs on
+  a frame debugger. Recent additions: an AI-agent benchmark
+  harness (50 deterministic tasks), a fair same-algorithm vector
+  benchmark, a positioning document with explicit verifier guarantees
+  and limits, and faster x86_64 native codegen with inline string/JSON
+  host ops. Downloads: .deb and Linux tarballs on
   [GitHub Releases](https://github.com/PMD-Lang/pmd/releases).
 - [**pmd-website**](https://github.com/PMD-Lang/pmd-website) — the official
   website, 14 pages in 12 languages.
@@ -39,9 +43,13 @@ an external linker.
   debugger, and `pmd decompile` keep every program human-inspectable.
 - **Benchmarked against 11 languages** — same workloads, best of 5
   including startup, vs Rust, Go, C, C++, Java, Zig, Node, Deno, Bun,
-  and Python. Pmd native has the fastest startup (0.2 ms), array scan,
-  and file write+read in the suite; full tables and honest losses are
-  in the pmd repository.
+  and Python. In the recorded suite Pmd native is fastest at vector,
+  startup, and array scan, and ties Zig on file write+read; it still
+  trails the native group on fib, strings, JSON, and small arrays,
+  though 1.0.12 cut those same-session times substantially (e.g.
+  small arrays 7.34 → 1.75 ms, JSON 130.03 → 74.24 ms, best of 9
+  including startup on a shared VM). Full tables and honest losses
+  are in the pmd repository.
 - **Documentation in 12 languages** — English, Tiếng Việt, 中文， 日本語，
   한국어, Русский, Deutsch, Français, Español, Português, Italiano,
   Nederlands.
