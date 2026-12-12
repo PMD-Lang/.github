@@ -11,11 +11,11 @@ an external linker.
 
 ## What is here
 
-- [**pmd**](https://github.com/PMD-Lang/pmd) — the language, **Pmd 1.0.15**:
+- [**pmd**](https://github.com/PMD-Lang/pmd) — the language, **Pmd 1.0.16**:
   single-pass verifier, native AOT compiler with full 116/116 opcode
   coverage on Linux x86_64 and AArch64, SIMD code generation, Pmd Web
   framework (TLS via system OpenSSL, WebSocket echo at `/ws`), SQLite stdlib (`cap db`), Windows PE / macOS Mach-O core-subset backends (59 opcodes), AWS Lambda runtime, package registry, MCP/LSP servers, and
-  a frame debugger. Recent additions: an AI-agent benchmark
+  a frame debugger. 1.0.16: differential testing engine (`pmd difftest`, 10,000 seeded programs vs an independent oracle + 200 native executions verified), static bounds evidence in proof certificates (constant + interval analysis, recomputed by `verify-cert`), and opt-in per-instruction telemetry (`pmd telemetry`); MCP grows to 18 tools. Recent additions: an AI-agent benchmark
   harness (50 deterministic tasks), a fair same-algorithm vector
   benchmark, a positioning document with explicit verifier guarantees
   and limits, and faster x86_64 native codegen with inline string/JSON
@@ -35,11 +35,13 @@ an external linker.
   `/metrics`, keep-alive, chunked transfer, and gzip.
 - **Pmd Cloud** — AWS Lambda custom runtime (`pmd new --lambda`), Docker,
   and Graviton (ARM64) builds.
-- **AI-native tooling** — `pmd mcp` exposes 16 tools to AI agents over
+- **AI-native tooling** — `pmd mcp` exposes 18 tools to AI agents over
   the Model Context Protocol, including structured repair, capability
   audit, semantic diff/fingerprint, budget estimation, proof
-  certificates (`pmd certify` / `verify-cert`), and deterministic
-  replay (`pmd record` / `replay`); `pmd lsp`, `pmd fmt`, the frame
+  certificates (`pmd certify` / `verify-cert`) with static bounds
+  evidence, deterministic replay (`pmd record` / `replay`),
+  differential testing (`pmd difftest`), and per-instruction
+  telemetry (`pmd telemetry`); `pmd lsp`, `pmd fmt`, the frame
   debugger, and `pmd decompile` keep every program human-inspectable.
 - **Benchmarked against 11 languages** — same workloads, best of 5
   including startup, vs Rust, Go, C, C++, Java, Zig, Node, Deno, Bun,
