@@ -11,7 +11,7 @@ an external linker.
 
 ## What is here
 
-- [**pmd**](https://github.com/PMD-Lang/pmd) — the language, **Pmd 1.0.8**:
+- [**pmd**](https://github.com/PMD-Lang/pmd) — the language, **Pmd 1.0.9**:
   single-pass verifier, native AOT compiler with full 116/116 opcode
   coverage on Linux x86_64 and AArch64, SIMD code generation, Pmd Web
   framework (TLS via system OpenSSL, WebSocket echo at `/ws`), SQLite stdlib (`cap db`), Windows PE / macOS Mach-O core-subset backends (59 opcodes), AWS Lambda runtime, package registry, MCP/LSP servers, and
