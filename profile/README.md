@@ -11,7 +11,7 @@ an external linker.
 
 ## What is here
 
-- [**pmd**](https://github.com/PMD-Lang/pmd) — the language, **Pmd 1.0.1**:
+- [**pmd**](https://github.com/PMD-Lang/pmd) — the language, **Pmd 1.0.5**:
   single-pass verifier, native AOT compiler with full 112/112 opcode
   coverage on Linux x86_64 and AArch64, SIMD code generation, Pmd Web
   framework, AWS Lambda runtime, package registry, MCP/LSP servers, and
@@ -31,9 +31,17 @@ an external linker.
   `/metrics`, keep-alive, chunked transfer, and gzip.
 - **Pmd Cloud** — AWS Lambda custom runtime (`pmd new --lambda`), Docker,
   and Graviton (ARM64) builds.
-- **AI-native tooling** — `pmd mcp` exposes the toolchain to AI agents over
-  the Model Context Protocol; `pmd lsp`, `pmd fmt`, the frame debugger,
-  and `pmd decompile` keep every program human-inspectable.
+- **AI-native tooling** — `pmd mcp` exposes 16 tools to AI agents over
+  the Model Context Protocol, including structured repair, capability
+  audit, semantic diff/fingerprint, budget estimation, proof
+  certificates (`pmd certify` / `verify-cert`), and deterministic
+  replay (`pmd record` / `replay`); `pmd lsp`, `pmd fmt`, the frame
+  debugger, and `pmd decompile` keep every program human-inspectable.
+- **Benchmarked against 11 languages** — same workloads, best of 5
+  including startup, vs Rust, Go, C, C++, Java, Zig, Node, Deno, Bun,
+  and Python. Pmd native has the fastest startup (0.2 ms), array scan,
+  and file write+read in the suite; full tables and honest losses are
+  in the pmd repository.
 - **Documentation in 12 languages** — English, Tiếng Việt, 中文， 日本語，
   한국어, Русский, Deutsch, Français, Español, Português, Italiano,
   Nederlands.
