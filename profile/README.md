@@ -11,7 +11,7 @@ an external linker.
 
 ## What is here
 
-- [**pmd**](https://github.com/PMD-Lang/pmd) — the language, **Pmd 1.0.25**:
+- [**pmd**](https://github.com/PMD-Lang/pmd) — the language, **Pmd 1.0.26**:
   single-pass verifier, native AOT compiler with full 116/116 opcode
   coverage on Linux x86_64 and AArch64, SIMD code generation, Pmd Web
   framework (TLS via system OpenSSL, WebSocket echo at `/ws`), SQLite
@@ -21,6 +21,16 @@ an external linker.
 
   Recent releases:
 
+  - **1.0.26** — correctness fixes: repair capability
+    policy reads declared caps from the assembled program
+    (cap whitespace variants cannot bypass --deny), native
+    frame stack sized from declared call depth (deep
+    recursion with many locals no longer segfaults), MCP
+    run keeps partial stdout, JSON -0 keeps its sign,
+    arena seq_mod validation, suggest-only
+    number-to-path/SQL conversions, packaged-asset audit.
+    Binary format 1.2 and 116 opcodes unchanged, MCP still
+    22 tools, 293 tests.
   - **1.0.25** — repair-loop hardening and static SQLite:
     repair auto-apply rules measured on an oracle-judged
     48-program broken-code corpus (54/54 with MCP parity;
@@ -133,7 +143,7 @@ an external linker.
   Downloads: .deb and Linux tarballs (musl static and glibc dynamic) on
   [GitHub Releases](https://github.com/PMD-Lang/pmd/releases).
 - [**pmd-website**](https://github.com/PMD-Lang/pmd-website) — the official
-  website (Pmd 1.0.25), 14 pages in 12 languages.
+  website (Pmd 1.0.26), 14 pages in 12 languages.
 
 ## Highlights
 
