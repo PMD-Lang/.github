@@ -11,7 +11,7 @@ an external linker.
 
 ## What is here
 
-- [**pmd**](https://github.com/PMD-Lang/pmd) — the language, **Pmd 1.0.24**:
+- [**pmd**](https://github.com/PMD-Lang/pmd) — the language, **Pmd 1.0.25**:
   single-pass verifier, native AOT compiler with full 116/116 opcode
   coverage on Linux x86_64 and AArch64, SIMD code generation, Pmd Web
   framework (TLS via system OpenSSL, WebSocket echo at `/ws`), SQLite
@@ -21,6 +21,19 @@ an external linker.
 
   Recent releases:
 
+  - **1.0.25** — repair-loop hardening and static SQLite:
+    repair auto-apply rules measured on an oracle-judged
+    48-program broken-code corpus (54/54 with MCP parity;
+    lane fixes apply when downstream lanes disambiguate,
+    opcode typos with a clear edit-distance margin,
+    function/label/global/arena name typos like value typos,
+    bounds diagnostics as `PMD_BOUNDS`); SQLite linked
+    statically (vendored public-domain amalgamation 3.55.0)
+    so `cap db` works in musl builds, plus an AArch64 glibc
+    asset; new example apps `kv_store` and `repair_lab`;
+    version-consistency audit gate. FFI/TLS still need
+    dlopen (glibc build). Binary format 1.2 and 116 opcodes
+    unchanged, MCP still 22 tools, 285 tests.
   - **1.0.24** — application-hardening fixes and example
     applications: native x86_64 host-effect opcodes
     (`file_*`, `ffi_call_*`, `time_now_ms`, SQLite) inside
@@ -120,7 +133,7 @@ an external linker.
   Downloads: .deb and Linux tarballs (musl static and glibc dynamic) on
   [GitHub Releases](https://github.com/PMD-Lang/pmd/releases).
 - [**pmd-website**](https://github.com/PMD-Lang/pmd-website) — the official
-  website (Pmd 1.0.24), 14 pages in 12 languages.
+  website (Pmd 1.0.25), 14 pages in 12 languages.
 
 ## Highlights
 
