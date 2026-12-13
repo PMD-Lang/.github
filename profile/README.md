@@ -14,12 +14,55 @@ an external linker.
 - [**pmd**](https://github.com/PMD-Lang/pmd) — the language, **Pmd 1.0.19**:
   single-pass verifier, native AOT compiler with full 116/116 opcode
   coverage on Linux x86_64 and AArch64, SIMD code generation, Pmd Web
-  framework (TLS via system OpenSSL, WebSocket echo at `/ws`), SQLite stdlib (`cap db`), Windows PE / macOS Mach-O core-subset backends (59 opcodes), AWS Lambda runtime, package registry, MCP/LSP servers, and
-  a frame debugger. 1.0.19: expanded SIMD operator fusion (native x86_64 fused vector chains up to three binops with optional cmp/select_zero filter ending in reduce_sum or a vector result, bare filter-reduce, map-reduce, standalone AVX2 cmp/select/select_zero; binary format 1.2 and 116 opcodes unchanged, MCP 20 tools, 246 tests). 1.0.18: versioned memory ownership for owned vec<f64> buffers (`own` / `own_snapshot` / `own_mutate` generation tokens; the verifier rejects stale-token, alias-conflict, and double mutation, snapshots stay immutable, the runtime generation check always remains enabled; binary format 1.2 and 116 opcodes unchanged); MCP grows to 20 tools (`ownership`). 1.0.17: hardware schedule hints (optional `schedule` directive, `--schedule`, `PMD_SCHEDULE`; advice only, bit-identical results, binary format 1.2 unchanged) and automatic hardware tuning (`pmd autotune`; oracle-verified candidates, per-CPU cache); MCP grows to 19 tools. 1.0.16: differential testing engine (`pmd difftest`, 10,000 seeded programs vs an independent oracle + 200 native executions verified), static bounds evidence in proof certificates (constant + interval analysis, recomputed by `verify-cert`), and opt-in per-instruction telemetry (`pmd telemetry`); MCP grows to 18 tools. Recent additions: an AI-agent benchmark
-  harness (50 deterministic tasks), a fair same-algorithm vector
-  benchmark, a positioning document with explicit verifier guarantees
-  and limits, and faster x86_64 native codegen with inline string/JSON
-  host ops. 1.0.15: Technical-review release (PMD-001..013): repair no longer widens capabilities by default — explicit approval required, deny always wins, with an audit trail; the verifier rejects statically proven out-of-bounds array indices; type-aware repair; proof-certificate scope and tamper checks; SQLite loader diagnostics; differential/fuzz tests; honest limitations documented, no token-saving figure claimed. 1.0.14: Windows PE encoding and core-subset fixes, SQLite in the Windows interpreter, .well-known serving in pmd serve, and interpreter/native performance gains (interpreter fib 475.8 → 195.7 ms, same-session). 1.0.13 added a reproducible proof pack and macOS/Windows CI fixes. Downloads: .deb and Linux tarballs on
+  framework (TLS via system OpenSSL, WebSocket echo at `/ws`), SQLite
+  stdlib (`cap db`), Windows PE / macOS Mach-O core-subset backends
+  (59 opcodes), AWS Lambda runtime, package registry, MCP/LSP servers,
+  and a frame debugger.
+
+  Recent releases:
+
+  - **1.0.19** — expanded SIMD operator fusion: native x86_64 fused
+    vector chains up to three binops with optional cmp/select_zero
+    filter ending in reduce_sum or a vector result, bare
+    filter-reduce, map-reduce, standalone AVX2 cmp/select/select_zero.
+    Binary format 1.2 and 116 opcodes unchanged, MCP 20 tools,
+    246 tests.
+  - **1.0.18** — versioned memory ownership for owned `vec<f64>`
+    buffers (`own` / `own_snapshot` / `own_mutate` generation tokens;
+    the verifier rejects stale-token, alias-conflict, and double
+    mutation, snapshots stay immutable, the runtime generation check
+    always remains enabled; binary format 1.2 and 116 opcodes
+    unchanged); MCP grows to 20 tools (`ownership`).
+  - **1.0.17** — hardware schedule hints (optional `schedule`
+    directive, `--schedule`, `PMD_SCHEDULE`; advice only,
+    bit-identical results, binary format 1.2 unchanged) and automatic
+    hardware tuning (`pmd autotune`; oracle-verified candidates,
+    per-CPU cache); MCP grows to 19 tools.
+  - **1.0.16** — differential testing engine (`pmd difftest`, 10,000
+    seeded programs vs an independent oracle + 200 native executions
+    verified), static bounds evidence in proof certificates (constant
+    + interval analysis, recomputed by `verify-cert`), and opt-in
+    per-instruction telemetry (`pmd telemetry`); MCP grows to
+    18 tools.
+  - **1.0.15** — technical-review release (PMD-001..013): repair no
+    longer widens capabilities by default — explicit approval
+    required, deny always wins, with an audit trail; the verifier
+    rejects statically proven out-of-bounds array indices; type-aware
+    repair; proof-certificate scope and tamper checks; SQLite loader
+    diagnostics; differential/fuzz tests; honest limitations
+    documented, no token-saving figure claimed.
+  - **1.0.14** — Windows PE encoding and core-subset fixes, SQLite in
+    the Windows interpreter, .well-known serving in pmd serve, and
+    interpreter/native performance gains (interpreter fib
+    475.8 → 195.7 ms, same-session).
+  - **1.0.13** — reproducible proof pack and macOS/Windows CI fixes.
+
+  Also recent: an AI-agent benchmark harness (50 deterministic
+  tasks), a fair same-algorithm vector benchmark, a positioning
+  document with explicit verifier guarantees and limits, and faster
+  x86_64 native codegen with inline string/JSON host ops.
+
+  Downloads: .deb and Linux tarballs on
   [GitHub Releases](https://github.com/PMD-Lang/pmd/releases).
 - [**pmd-website**](https://github.com/PMD-Lang/pmd-website) — the official
   website, 14 pages in 12 languages.
