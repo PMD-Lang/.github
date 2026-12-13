@@ -11,7 +11,7 @@ an external linker.
 
 ## What is here
 
-- [**pmd**](https://github.com/PMD-Lang/pmd) — the language, **Pmd 1.0.23**:
+- [**pmd**](https://github.com/PMD-Lang/pmd) — the language, **Pmd 1.0.24**:
   single-pass verifier, native AOT compiler with full 116/116 opcode
   coverage on Linux x86_64 and AArch64, SIMD code generation, Pmd Web
   framework (TLS via system OpenSSL, WebSocket echo at `/ws`), SQLite
@@ -21,6 +21,22 @@ an external linker.
 
   Recent releases:
 
+  - **1.0.24** — application-hardening fixes and example
+    applications: native x86_64 host-effect opcodes
+    (`file_*`, `ffi_call_*`, `time_now_ms`, SQLite) inside
+    functions no longer segfault at any call depth (segment
+    stack alignment); `pmd run` streams printed lines as
+    they execute, so stdout survives runtime errors and FFI
+    `exit` and stays ordered against FFI `write`, matching
+    native; ZoneMap detection no longer drops a prunable
+    site when a derived-vector filter-reduce follows it.
+    Complete applications in `examples/apps/` (REST+SQLite
+    web app, CLI/JSON/FFI tools, data pipeline) with
+    independent acceptance suites (62 checks; 60 cases /
+    417 checks; 76 checks). No argv/env/stdin/exit-code/
+    stderr opcode exists — config-file parameters and FFI
+    workarounds documented honestly. Binary format 1.2 and
+    116 opcodes unchanged, MCP still 22 tools, 279 tests.
   - **1.0.23** — formal soundness verification: a 21-opcode
     i64/bool core fragment carries a typing-derivation proof
     object (`pmd-formal-proof/1`) that an independent checker
@@ -104,7 +120,7 @@ an external linker.
   Downloads: .deb and Linux tarballs (musl static and glibc dynamic) on
   [GitHub Releases](https://github.com/PMD-Lang/pmd/releases).
 - [**pmd-website**](https://github.com/PMD-Lang/pmd-website) — the official
-  website, 14 pages in 12 languages.
+  website (Pmd 1.0.24), 14 pages in 12 languages.
 
 ## Highlights
 
