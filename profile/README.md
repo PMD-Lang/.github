@@ -11,7 +11,7 @@ an external linker.
 
 ## What is here
 
-- [**pmd**](https://github.com/PMD-Lang/pmd) — the language, **Pmd 1.0.22**:
+- [**pmd**](https://github.com/PMD-Lang/pmd) — the language, **Pmd 1.0.23**:
   single-pass verifier, native AOT compiler with full 116/116 opcode
   coverage on Linux x86_64 and AArch64, SIMD code generation, Pmd Web
   framework (TLS via system OpenSSL, WebSocket echo at `/ws`), SQLite
@@ -21,6 +21,24 @@ an external linker.
 
   Recent releases:
 
+  - **1.0.23** — formal soundness verification: a 21-opcode
+    i64/bool core fragment carries a typing-derivation proof
+    object (`pmd-formal-proof/1`) that an independent checker
+    re-derives from the program without calling the prover or
+    the general verifier; forged, edited, or resealed proofs
+    are rejected. Theorem `core-soundness/1`: with an accepted
+    proof, reference-semantics evaluation is never stuck — it
+    completes or ends in a defined error (integer overflow,
+    division by zero, call depth, call budget) within
+    `(call_budget + 1) * frames` steps. Surfaces: `pmd formal`,
+    the MCP `formal` tool, and certificate `formalEvidence`
+    beside `boundsEvidence`. The other 95 opcodes, native AOT
+    code generation, and host memory safety are explicitly not
+    covered; the induction argument is a documented proof
+    sketch, not a proof-assistant development. Full assessment
+    (prove + check) of 100,000 frames about 92.7 ms, no
+    run-time cost. Binary format 1.2 and 116 opcodes unchanged,
+    MCP grows to 22 tools (`formal`), 273 tests.
   - **1.0.22** — columnar execution: host typed-column engine over
     JSON/SQLite rows and arena buffers (f64/i64/bool/dictionary
     strings, validity bitmaps, zone-map block skipping, batched
@@ -99,7 +117,7 @@ an external linker.
   `/metrics`, keep-alive, chunked transfer, and gzip.
 - **Pmd Cloud** — AWS Lambda custom runtime (`pmd new --lambda`), Docker,
   and Graviton (ARM64) builds.
-- **AI-native tooling** — `pmd mcp` exposes 21 tools to AI agents over
+- **AI-native tooling** — `pmd mcp` exposes 22 tools to AI agents over
   the Model Context Protocol, including structured repair, capability
   audit, semantic diff/fingerprint, budget estimation, proof
   certificates (`pmd certify` / `verify-cert`) with static bounds
@@ -107,8 +125,9 @@ an external linker.
   differential testing (`pmd difftest`), per-instruction
   telemetry (`pmd telemetry`), automatic hardware tuning
   (`pmd autotune`), and versioned-ownership evidence
-  (`pmd ownership`), and columnar execution
-  (`pmd columnar`); `pmd lsp`, `pmd fmt`, the frame
+  (`pmd ownership`), columnar execution
+  (`pmd columnar`), and formal soundness verification
+  (`pmd formal`); `pmd lsp`, `pmd fmt`, the frame
   debugger, and `pmd decompile` keep every program human-inspectable.
 - **Benchmarked against 11 languages** — same workloads, best of 5
   including startup, vs Rust, Go, C, C++, Java, Zig, Node, Deno, Bun,
