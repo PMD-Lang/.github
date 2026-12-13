@@ -11,7 +11,7 @@ an external linker.
 
 ## What is here
 
-- [**pmd**](https://github.com/PMD-Lang/pmd) — the language, **Pmd 1.0.20**:
+- [**pmd**](https://github.com/PMD-Lang/pmd) — the language, **Pmd 1.0.21**:
   single-pass verifier, native AOT compiler with full 116/116 opcode
   coverage on Linux x86_64 and AArch64, SIMD code generation, Pmd Web
   framework (TLS via system OpenSSL, WebSocket echo at `/ws`), SQLite
@@ -21,6 +21,14 @@ an external linker.
 
   Recent releases:
 
+  - **1.0.21** — ZoneMap block skipping in the interpreter
+    (per-block min/max metadata over arena/owned buffers,
+    generation-keyed cache, bit-identical results,
+    `PMD_ZONEMAP=off`, `pmd zonemap` evidence); glibc dynamic Linux
+    build next to the musl static one (musl cannot dlopen, so
+    interpreter SQLite/FFI/TLS need the glibc build or `.deb`);
+    empty-main native-compiler panic fix. Binary format 1.2 and
+    116 opcodes unchanged, MCP 20 tools, 258 tests.
   - **1.0.20** — linear-scan register allocation: native x86_64
     scalar values in r8..r11, frame slot as spill home,
     slot-store elision, `PMD_REGALLOC=off` fallback; AArch64
@@ -67,7 +75,7 @@ an external linker.
   document with explicit verifier guarantees and limits, and faster
   x86_64 native codegen with inline string/JSON host ops.
 
-  Downloads: .deb and Linux tarballs on
+  Downloads: .deb and Linux tarballs (musl static and glibc dynamic) on
   [GitHub Releases](https://github.com/PMD-Lang/pmd/releases).
 - [**pmd-website**](https://github.com/PMD-Lang/pmd-website) — the official
   website, 14 pages in 12 languages.
