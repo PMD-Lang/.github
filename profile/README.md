@@ -11,7 +11,7 @@ an external linker.
 
 ## What is here
 
-- [**pmd**](https://github.com/PMD-Lang/pmd) — the language, **Pmd 1.0.19**:
+- [**pmd**](https://github.com/PMD-Lang/pmd) — the language, **Pmd 1.0.20**:
   single-pass verifier, native AOT compiler with full 116/116 opcode
   coverage on Linux x86_64 and AArch64, SIMD code generation, Pmd Web
   framework (TLS via system OpenSSL, WebSocket echo at `/ws`), SQLite
@@ -21,6 +21,11 @@ an external linker.
 
   Recent releases:
 
+  - **1.0.20** — linear-scan register allocation: native x86_64
+    scalar values in r8..r11, frame slot as spill home,
+    slot-store elision, `PMD_REGALLOC=off` fallback; AArch64
+    frame-slot unchanged. Binary format 1.2 and 116 opcodes
+    unchanged, MCP 20 tools, 251 tests.
   - **1.0.19** — expanded SIMD operator fusion: native x86_64 fused
     vector chains up to three binops with optional cmp/select_zero
     filter ending in reduce_sum or a vector result, bare
@@ -72,7 +77,7 @@ an external linker.
 - **116 opcodes**, fixed 16-byte instructions, single-pass static verifier
   for SSA order, bounds, type lanes, signatures, recursion limits, and
   capability grants. The native compiler covers all 116 opcodes on both
-  x86_64 (SSE2) and AArch64 (NEON).
+  x86_64 (AVX2 with SSE2 fallback) and AArch64 (NEON).
 - **Pmd Web** — `pmd new --web` scaffolds a web project; `pmd serve` runs
   it with routing, static files, JSON API, `/health`, Prometheus
   `/metrics`, keep-alive, chunked transfer, and gzip.
