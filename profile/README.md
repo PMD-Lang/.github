@@ -163,7 +163,7 @@ an external linker.
   and Python. In the recorded suite Pmd native is fastest at vector,
   startup, and array scan, and ties Zig on file write+read; it still
   trails the native group on fib, strings, JSON, and small arrays,
-  though 1.0.12 cut those same-session times substantially (e.g.
+  though later same-session optimizations cut those times substantially (e.g.
   small arrays 7.34 → 1.75 ms, JSON 130.03 → 74.24 ms, best of 9
   including startup on a shared VM). Full tables and honest losses
   are in the pmd repository.
