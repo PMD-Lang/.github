@@ -11,7 +11,7 @@ an external linker.
 
 ## What is here
 
-- [**pmd**](https://github.com/PMD-Lang/pmd) — the language, **Pmd 1.0.27**:
+- [**pmd**](https://github.com/PMD-Lang/pmd) — the language, **Pmd 1.0.28**:
   single-pass verifier, native AOT compiler with full 116/116 opcode
   coverage on Linux x86_64 and AArch64, SIMD code generation, Pmd Web
   framework (TLS via system OpenSSL, WebSocket echo at `/ws`), SQLite
@@ -21,6 +21,7 @@ an external linker.
 
   Recent releases:
 
+  - **1.0.28** — Cross-platform distribution: Windows/macOS release assets, Homebrew tap, Scoop bucket, prepared winget/Chocolatey/AUR/Snap/nixpkgs manifests.
   - **1.0.27** — AI agent extensions: portable skill,
     Claude Code plugin + self-hosted marketplace, Codex
     plugin/skill, Cursor rules, VS Code extension (.vsix
@@ -150,7 +151,7 @@ an external linker.
   Downloads: .deb and Linux tarballs (musl static and glibc dynamic) on
   [GitHub Releases](https://github.com/PMD-Lang/pmd/releases).
 - [**pmd-website**](https://github.com/PMD-Lang/pmd-website) — the official
-  website (Pmd 1.0.27), 14 pages in 12 languages.
+  website (Pmd 1.0.28), 14 pages in 12 languages.
 
 ## Highlights
 
